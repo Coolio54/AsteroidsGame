@@ -1,6 +1,7 @@
 Spaceship bob;
 Star[] stars = new Star[200];
 ArrayList<Asteroid> asteroids = new ArrayList<Asteroid>();
+ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 boolean isTurningLeft = false;
 boolean isTurningRight = false;
 boolean isAccelerating = false;
@@ -16,7 +17,7 @@ public void setup() {
   for (int i = 0; i < 12; i++) {
     asteroids.add(new Asteroid());
   }
-} 
+}
 
 public void draw() {
   background(0);
@@ -38,13 +39,28 @@ public void draw() {
   bob.move();
   bob.show();
   for (int i = asteroids.size() - 1; i >= 0; i--) {
-    Asteroid current = asteroids.get(i);
-    float d = dist((float)bob.getmyCenterX(), (float)bob.getmyCenterY(), (float)current.getmyCenterX(), (float)current.getmyCenterY());
+    Asteroid alfred = asteroids.get(i);
+    float d = dist((float)bob.getmyCenterX(), (float)bob.getmyCenterY(), (float)alfred.getmyCenterX(), (float)alfred.getmyCenterY());
     if (d < 20) {
       asteroids.remove(i);
-    } else { 
-      current.show();
-      current.move(); 
+    } else {
+      alfred.show();
+      alfred.move();
+    }
+  }
+  for (int i = bullets.size() - 1; i >= 0; i--) {
+    Bullet bobby = bullets.get(i);
+    bobby.move();
+    bobby.show();
+    
+    for (int j = asteroids.size() - 1; j >= 0; j--) {
+      Asteroid andy = asteroids.get(j);
+      float d = dist((float)bobby.getmyCenterX(), (float)bobby.getmyCenterY(), (float)andy.getmyCenterX(), (float)andy.getmyCenterY());
+      if (d < 20) {
+        asteroids.remove(j);
+        bullets.remove(i);
+        break;
+      }
     }
   }
 }
@@ -72,5 +88,7 @@ public void keyReleased() {
     isAccelerating = false;
   } else if (key == 's') {
     isDeAccelerating = false;
+  } else if (key == ' ') {
+    bullets.add(new Bullet(bob));
   }
 }
