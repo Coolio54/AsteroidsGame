@@ -25,12 +25,32 @@ class Spaceship extends Floater
     myCenterY = Math.random()*500;
     myPointDirection = Math.random()*360;
   }
-
+  
+  public double getX(){
+    return myCenterX;
+  }
+  
+  public double getY(){
+    return myCenterY;
+  }
+  
+  public double getXspeed(){
+    return myXspeed;
+  }
+  
+  public double getYspeed(){
+    return myYspeed;
+  }
+  
   public double getmyCenterX(){
     return myCenterX;
   }
 
   public double getmyCenterY(){
     return myCenterY;
+  }
+  
+  public double getPointDirection(){
+    return myPointDirection;
   }
 }
